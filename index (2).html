@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:radial-gradient(circle at center,#14345f,#081220,#000);
+    font-family:Arial,sans-serif;
+}
+
+/* Bintang */
+.sky{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.2;}
+}
+
+/* Text */
+.text{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    top:10%;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    opacity:0;
+    text-shadow:0 0 20px pink;
+    animation:showText 2s 3s forwards;
+    z-index:50;
+}
+
+@keyframes showText{
+    to{opacity:1;}
+}
+
+/* Taman bunga */
+.garden{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:15px;
+}
+
+/* bunga */
+.flower{
+    position:relative;
+    transform-origin:bottom;
+    transform:scaleY(0);
+    animation:grow 2s forwards;
+}
+
+.left,.right{
+    width:220px;
+    height:500px;
+}
+
+.center{
+    width:260px;
+    height:620px;
+    z-index:20;
+}
+
+.left{animation-delay:.3s;}
+.center{animation-delay:.8s;}
+.right{animation-delay:1.2s;}
+
+@keyframes grow{
+    to{transform:scaleY(1);}
+}
+
+/* batang */
+.stem{
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:18px;
+    height:420px;
+    background:#3cff9e;
+    border-radius:20px;
+    box-shadow:0 0 15px #3cff9e;
+}
+
+.center .stem{
+    height:520px;
+}
+
+/* daun */
+.leaf{
+    position:absolute;
+    width:90px;
+    height:40px;
+    background:#3cff9e;
+    border-radius:100px 0;
+    box-shadow:0 0 15px #3cff9e;
+}
+
+.l1{
+    left:20px;
+    bottom:180px;
+    transform:rotate(-35deg);
+}
+
+.l2{
+    right:20px;
+    bottom:260px;
+    transform:rotate(145deg);
+}
+
+/* kepala bunga */
+.flower-head{
+    position:absolute;
+    left:50%;
+    top:20px;
+    transform:translateX(-50%);
+    width:220px;
+    height:220px;
+}
+
+/* kelopak */
+.petal{
+    position:absolute;
+    width:95px;
+    height:95px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 25px white;
+}
+
+.p1{top:0;left:62px;}
+.p2{top:42px;left:125px;}
+.p3{top:120px;left:100px;}
+.p4{top:120px;left:25px;}
+.p5{top:42px;left:0;}
+.p6{top:75px;left:62px;}
+
+/* tengah kuning */
+.flower-center{
+    position:absolute;
+    width:95px;
+    height:95px;
+    background:#FFD700;
+    border-radius:50%;
+    left:62px;
+    top:62px;
+    box-shadow:0 0 35px gold;
+    z-index:10;
+}
+
+/* foto di bunga tengah */
+.flower-photo{
+    
+    position:absolute;
+    width:105px;
+    height:105px;
+    border-radius:50%;
+    object-fit:cover;
+    left:57px;
+    top:57px;
+    border:4px solid white;
+    box-shadow:0 0 30px white;
+    z-index:15;
+    transform:scale(0);
+    animation:showPhoto 1.5s 3s forwards;
+   
+}
+
+@keyframes showPhoto{
+    to{transform:scale(1);}
+}
+
+/* tombol musik */
+button{
+    position:absolute;
+    top:20px;
+    left:20px;
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    background:#FFD700;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:999;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK GOOGLE DRIVE -->
+<audio id="lagu" autoplay loop>
+    <source src="https://docs.google.com/uc?export=open&id=1mUYNd3TMx875jk2sGgC-bcdY9DFYQI2C" type="audio/mp3">
+</audio>
+
+<button onclick="document.getElementById('lagu').play()">
+🎵 Putar Musik
+</button>
+
+<div class="sky" id="sky"></div>
+
+<div class="text">
+❤️ Aku Sayang Kamu ❤️
+</div>
+
+<div class="garden">
+
+<!-- kiri -->
+<div class="flower left">
+    <div class="stem"></div>
+    <div class="leaf l1"></div>
+    <div class="leaf l2"></div>
+
+    <div class="flower-head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="flower-center"></div>
+    </div>
+</div>
+
+<!-- tengah -->
+<div class="flower center">
+    <div class="stem"></div>
+    <div class="leaf l1"></div>
+    <div class="leaf l2"></div>
+
+    <div class="flower-head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+
+        <div class="flower-center"></div>
+
+        <!-- FOTO -->
+        <img src="https://files.catbox.moe/cn8e44.jpeg" class="flower-photo">
+    </div>
+</div>
+
+<!-- kanan -->
+<div class="flower right">
+    <div class="stem"></div>
+    <div class="leaf l1"></div>
+    <div class="leaf l2"></div>
+
+    <div class="flower-head">
+        <div class="petal p1"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal p6"></div>
+        <div class="flower-center"></div>
+    </div>
+</div>
+
+</div>
+
+<script>
+// bintang
+for(let i=0;i<200;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    document.getElementById("sky").appendChild(star);
+}
+</script>
+
+</body>
+</html>
